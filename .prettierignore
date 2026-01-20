@@ -1,0 +1,14 @@
+# Build outputs
+dist/
+*.d.ts
+
+# Dependencies
+node_modules/
+
+# Cache
+.vitest/
+coverage/
+
+# Misc
+*.log
+.DS_Store
