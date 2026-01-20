@@ -1,8 +1,14 @@
-# Product Hunt TypeScript SDK v2.0
+# Product Hunt TypeScript SDK
 
-> Official TypeScript SDK for Product Hunt API v2
+> TypeScript SDK for Product Hunt API
 
-Modern, type-safe SDK built with TypeScript, Zod validation, and async/await patterns. Aligned with the [Python SDK](https://github.com/Domoryonok/producthunt-sdk).
+Modern, type-safe SDK built with TypeScript, Zod validation, and async/await patterns.
+
+> [!CAUTION]
+> **This project is currently in active development and has not been published to npm.**
+> It is not yet recommended for production use.
+
+Aligned with the [Python SDK](https://github.com/Domoryonok/producthunt-sdk).
 
 ## ⚠️ Important: API Limitations
 
@@ -42,20 +48,43 @@ Despite these issues, the SDK is useful for:
 - ✅ Rate limiting with queue-based execution
 
 **Next Up (Phase 3):**
-- 🔨 Example code and documentation
-- 🔨 Test suite
-- 🔨 Pagination helpers
+- 🔨 Comprehensive test suite (Vitest)
+- 🔨 Complete example code and tutorials
+- 🔨 Documentation site
+- 🔨 Pagination helpers/utilities
+- 🚀 Initial npm release
 
 ## Installation
 
+Since this SDK is currently in development and not yet published to the npm registry, you can install it directly from GitHub:
+
 ```bash
-npm install @producthunt/sdk
+npm install https://github.com/chrismessina/node-product-hunt.git
+```
+
+Alternatively, for local development:
+
+```bash
+git clone https://github.com/chrismessina/node-product-hunt.git
+cd node-product-hunt
+npm install
+npm run build
+```
+
+Then link it to your project:
+
+```bash
+# In node-product-hunt directory
+npm link
+
+# In your project directory
+npm link @messina/node-producthunt-sdk
 ```
 
 ## Quick Start
 
 ```typescript
-import { ProductHuntClient, BearerAuth } from '@producthunt/sdk'
+import { ProductHuntClient, BearerAuth } from '@messina/node-producthunt-sdk'
 
 // Initialize with a bearer token (developer token)
 const client = new ProductHuntClient(
@@ -165,7 +194,7 @@ Built-in retry logic with exponential backoff for transient failures:
 ### Bearer Token (Recommended for Raycast)
 
 ```typescript
-import { ProductHuntClient, BearerAuth } from '@producthunt/sdk'
+import { ProductHuntClient, BearerAuth } from '@messina/node-producthunt-sdk'
 
 const client = new ProductHuntClient(
   new BearerAuth('your-developer-token')
@@ -175,7 +204,7 @@ const client = new ProductHuntClient(
 ### Client Credentials (Server-to-Server)
 
 ```typescript
-import { ProductHuntClient, ClientCredentials } from '@producthunt/sdk'
+import { ProductHuntClient, ClientCredentials } from '@messina/node-producthunt-sdk'
 
 const client = new ProductHuntClient(
   new ClientCredentials({
@@ -190,7 +219,7 @@ const client = new ProductHuntClient(
 ### OAuth2 (User Authorization)
 
 ```typescript
-import { ProductHuntClient, OAuth2 } from '@producthunt/sdk'
+import { ProductHuntClient, OAuth2 } from '@messina/node-producthunt-sdk'
 
 const client = new ProductHuntClient(
   new OAuth2({
@@ -205,7 +234,7 @@ const client = new ProductHuntClient(
 ### OAuth2 Helpers for Raycast
 
 ```typescript
-import { buildAuthorizationUrl, exchangeCodeForToken } from '@producthunt/sdk'
+import { buildAuthorizationUrl, exchangeCodeForToken } from '@messina/node-producthunt-sdk'
 
 // Step 1: Build authorization URL
 const authUrl = buildAuthorizationUrl({
@@ -348,9 +377,9 @@ import {
   ProductHuntError,
   GraphQLError,
   RateLimitError,
-  AuthenticationError,
-  isRateLimitError
-} from '@producthunt/sdk'
+  isRateLimitError,
+  isAuthenticationError
+} from '@messina/node-producthunt-sdk'
 
 try {
   const posts = await client.getPosts()
@@ -392,4 +421,4 @@ MIT © Chris Messina
 
 - [Product Hunt API Docs](http://api-v2-docs.producthunt.com.s3-website-us-east-1.amazonaws.com/)
 - [Python SDK](https://github.com/Domoryonok/producthunt-sdk)
-- [Issues](https://github.com/chrismessina/producthunt-api/issues)
+- [Issues](https://github.com/chrismessina/node-product-hunt/issues)
