@@ -291,7 +291,7 @@ Given the severity of these issues, consider:
 ## Contact Information
 
 **SDK Developer**: Chris Messina (@chrismessina)
-**Repository**: https://github.com/chrismessina/producthunt-api/tree/v2-sdk
+**Repository**: https://github.com/chrismessina/node-product-hunt
 **Date Reported**: January 9, 2026
 **SDK Version**: 2.0.0 (in development)
 
